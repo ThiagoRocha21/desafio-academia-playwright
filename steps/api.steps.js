@@ -11,6 +11,18 @@ Given('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {
   expect(resposta.status()).toBe(201);
 });
 
+Given('que fiz login na api com os dados da .env', async ({ request, ctx }) => {
+  const usuariosApi = new UsuariosApi(request);
+  ctx.resposta = await usuariosApi.login(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
+  ctx.corpo = await ctx.resposta.json();
+  expect(ctx.resposta.status()).toBe(200);
+});
+
+When('eu solicito o depósito de R$100', async ({ request, ctx }) => {
+    const contaApi = new ContaApi(request);
+    expect(ctx.resposta.status()).toBe(200)
+});
+
 When('cadastro um novo usuário pela API', async ({ request, ctx }) => {
   ctx.usuario = gerarUsuario();
   const usuariosApi = new UsuariosApi(request);
