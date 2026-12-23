@@ -1,8 +1,8 @@
 export class Desafio{
     constructor(page){
-        this.botaoFluxoBancario = page.getByTestId('module-btn-banking');
-        this.campoDeposito = page.getByTestId('deposit-amount');
-        this.botaoAdicionarSaldo = page.getByTestId('deposit-submit');
+        this.botaoFluxoBancario = page.getByTestId('module-btn-banking') //trocar isso por um mapeamento sem data test id
+        this.campoDeposito = page.getByLabel('Valor do depósito');
+        this.botaoAdicionarSaldo = page.getByRole('Button', {name: 'Adicionar saldo'});
     }
 
     async acessarModuloFluxoBancario(){

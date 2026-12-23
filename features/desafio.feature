@@ -8,7 +8,7 @@ Funcionalidade: transferências bancárias
     Contexto:
         Dado que acesso a plataforma
         E faço login com o meu usuário do arquivo .env
-        E clico no módulo de fluxo bancário
+        E entro no módulo de fluxo bancário
 
     Cenário: Depósito de dinheiro
         Quando preencho o campo com o valor de R$100

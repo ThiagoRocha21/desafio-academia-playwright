@@ -1,9 +1,8 @@
 import { expect } from "@playwright/test";
-import { Then, When, Given } from "../support/bdd";
+import { When } from "../support/bdd";
 import { Desafio } from "../pages/Desafio.page";
-import { LoginPage } from "../pages/LoginPage";
 
-When('clico no módulo de fluxo bancário', async ({page}) => {
+When('entro no módulo de fluxo bancário', async ({page}) => {
     const desafio = new Desafio(page);
     await desafio.acessarModuloFluxoBancario();
 })
