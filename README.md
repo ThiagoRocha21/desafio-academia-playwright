@@ -1,14 +1,35 @@
-# Academia de Automação: Playwright + Cucumber
+# Desafio de testes com Playwright
 
-Testes automatizados da plataforma [Testa aí QA](https://projeto-front-automacao.vercel.app/).
+Desafio passado para realizar teste **E2e** e teste de **API**. 
 
-## Como rodar
+## Integrante
+Thiago de Barros Carneiro Rocha
 
-1. Instale as dependências: `npm install`
-2. Instale o navegador: `npx playwright install chromium`
-3. Copie o `.env.example` para `.env` e coloque o seu usuário do site
-4. Rode os testes: `npm test`
-5. Veja o relatório: `npm run report`
+## Tecnologias
 
-Para ver o navegador abrindo: `npm run test:headed`
-Para rodar só uma tag: `npm test -- --grep "@login"`
+- **Visual Estudio Code** 
+- **Node Js** Versão 22 ou superior
+- **Git**
+
+## Como executar
+1. Instale o VS Code e o Node Js
+2. Instale as blibliotecas na pasta no VS Code:
+ - ``` npm install ``` (Verifique se o arquivo package.json está na raiz do projeto)
+ - ``` npx playwright install chromium ```
+3. Crie o arquivo ```.env``` na raiz do projeto com os campos:
+ - ```USUARIO_EMAIL= SeuEmail@teste.com.br```
+ - ```USUARIO_SENHA= SuaSenha123```
+4. Instale as extensões no VS Code:
+ - Cucumber (Gherkin) Full Support
+ - Playwright Test for VSCode
+
+## Como clonar o repositório
+
+1. Crie uma pasta no computador
+2. Abra a pasta com o VS Code
+3. No terminal, digite:
+ ```bash
+  git init
+  git clone https://github.com/ThiagoRocha21/desafio-academia-playwright
+   ```
+ 
