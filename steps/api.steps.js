@@ -11,6 +11,7 @@ Given('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {
   expect(resposta.status()).toBe(201);
 });
 
+//desafio
 Given('que fiz login na api com os dados da .env', async ({ request, ctx }) => {
   const usuariosApi = new UsuariosApi(request);
   ctx.resposta = await usuariosApi.login(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
@@ -19,9 +20,17 @@ Given('que fiz login na api com os dados da .env', async ({ request, ctx }) => {
 });
 
 When('eu solicito o depósito de R$100', async ({ request, ctx }) => {
-    const contaApi = new ContaApi(request);
-    expect(ctx.resposta.status()).toBe(200)
+  const contaApi = new ContaApi(request);
+  ctx.requestDeposito = await contaApi.depositar(ctx.corpo.accessToken, 100);
+  expect(ctx.requestDeposito.status()).toBe(201);
 });
+
+When('eu solicito o depósito de -R$100', async ({ request, ctx }) => {
+  const contaApi = new ContaApi(request);
+  ctx.requestDepositoNegativo = await contaApi.depositar(ctx.corpo.accessToken, -100);
+  expect(ctx.requestDepositoNegativo.status()).toBe(400);
+});
+// 
 
 When('cadastro um novo usuário pela API', async ({ request, ctx }) => {
   ctx.usuario = gerarUsuario();
@@ -55,16 +64,24 @@ When('consulto a conta pela API sem token', async ({ request, ctx }) => {
   ctx.corpo = await ctx.resposta.json();
 });
 
+When('eu solicito o depósito com um valor negativo', async ({ request, ctx }) => {
+  const contaApi = new ContaApi(request);
+  ctx.resposta = await contaApi.consultarSemToken();
+  ctx.corpo = await ctx.resposta.json();
+});
+
+//desafio
 Then('a API responde com o status {int}', async ({ ctx }, status) => {
   expect(ctx.resposta.status()).toBe(status);
 });
 
-Then('a resposta traz a mensagem {string}', async ({ ctx }, mensagem) => {
-  expect(ctx.corpo.message).toBe(mensagem);
-});
-
 Then('a resposta traz um token de acesso', async ({ ctx }) => {
   expect(ctx.corpo.accessToken).toBeTruthy();
+});
+//
+
+Then('a resposta traz a mensagem {string}', async ({ ctx }, mensagem) => {
+  expect(ctx.corpo.message).toBe(mensagem);
 });
 
 Then('o saldo da conta é {int}', async ({ ctx }, saldo) => {

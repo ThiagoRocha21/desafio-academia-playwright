@@ -9,11 +9,11 @@ export class ContaApi {
     });
   }
 
-  async depositar(token){
+  async depositar(token, amount = 100){
     return await this.request.post('/api/banking/deposits', {
       headers: { Authorization: `Bearer ${token}`},
       data: {
-        "amount": 100,
+        "amount": amount,
         "description": "Depósito para testes"
       }
     })
