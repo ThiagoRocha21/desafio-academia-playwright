@@ -12,19 +12,7 @@ Given('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {
 });
 
 //desafio
-Given('que fiz login na api com os dados da .env', async ({ request, ctx }) => {
-  const usuariosApi = new UsuariosApi(request);
-  const response = await usuariosApi.login(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
-  const body = await response.json()
-  expect(response.status()).toBe(200);
-  ctx.token = body.accessToken;
-});
 
-When('eu solicito o depósito de {float}', async ({ request, ctx }, valor) => {
-  const contaApi = new ContaApi(request);
-  ctx.resposta = await contaApi.depositar(ctx.token, valor);
-  ctx.body = await ctx.resposta.json();
-});
 // 
 
 When('cadastro um novo usuário pela API', async ({ request, ctx }) => {
