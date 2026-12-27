@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { When } from "../support/bdd";
+import { When, Given } from "../support/bdd";
 import { Desafio } from "../pages/Desafio.page";
 import { UsuariosApi } from "../api/UsuariosApi";
 import { ContaApi } from "../api/ContaApi";

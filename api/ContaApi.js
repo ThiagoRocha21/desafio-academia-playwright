@@ -18,8 +18,4 @@ export class ContaApi {
       }
     })
   }
-
-  async consultarSemToken() {
-    return await this.request.get('/api/banking/account');
-  }
 }
