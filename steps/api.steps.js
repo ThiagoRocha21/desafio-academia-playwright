@@ -14,21 +14,16 @@ Given('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {
 //desafio
 Given('que fiz login na api com os dados da .env', async ({ request, ctx }) => {
   const usuariosApi = new UsuariosApi(request);
-  ctx.resposta = await usuariosApi.login(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
-  ctx.corpo = await ctx.resposta.json();
-  expect(ctx.resposta.status()).toBe(200);
+  const response = await usuariosApi.login(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
+  const body = await response.json()
+  expect(response.status()).toBe(200);
+  ctx.token = body.accessToken;
 });
 
-When('eu solicito o depósito de R$100', async ({ request, ctx }) => {
+When('eu solicito o depósito de {float}', async ({ request, ctx }, valor) => {
   const contaApi = new ContaApi(request);
-  ctx.requestDeposito = await contaApi.depositar(ctx.corpo.accessToken, 100);
-  expect(ctx.requestDeposito.status()).toBe(201);
-});
-
-When('eu solicito o depósito de -R$100', async ({ request, ctx }) => {
-  const contaApi = new ContaApi(request);
-  ctx.requestDeposito = await contaApi.depositar(ctx.corpo.accessToken, -100);
-  expect(ctx.requestDeposito.status()).toBe(400);
+  ctx.resposta = await contaApi.depositar(ctx.token, valor);
+  ctx.body = await ctx.resposta.json();
 });
 // 
 
@@ -64,19 +59,17 @@ When('consulto a conta pela API sem token', async ({ request, ctx }) => {
   ctx.corpo = await ctx.resposta.json();
 });
 
-When('eu solicito o depósito com um valor negativo', async ({ request, ctx }) => {
-  const contaApi = new ContaApi(request);
-  ctx.resposta = await contaApi.consultarSemToken();
-  ctx.corpo = await ctx.resposta.json();
+//desafio
+Then('responde com a mensagem {string}', async ({ ctx }, mensagem) => {
+  expect(ctx.body.message).toBe(mensagem)
 });
 
-//desafio
 Then('a API responde com o status {int}', async ({ ctx }, status) => {
   expect(ctx.resposta.status()).toBe(status);
 });
 
 Then('a resposta traz um token de acesso', async ({ ctx }) => {
-  expect(ctx.corpo.accessToken).toBeTruthy();
+  expect(ctx.token).toBeTruthy();
 });
 //
 

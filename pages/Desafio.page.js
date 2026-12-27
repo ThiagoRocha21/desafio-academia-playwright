@@ -9,8 +9,8 @@ export class Desafio{
         await this.botaoFluxoBancario.click();
     }
 
-    async depositarValor(){
-        await this.campoDeposito.fill("100")
+    async depositarValor(valor){
+        await this.campoDeposito.fill(valor)
     }
 
     async apertarBotaoAdicionarSaldo(){

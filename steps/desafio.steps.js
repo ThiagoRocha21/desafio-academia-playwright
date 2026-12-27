@@ -7,9 +7,9 @@ When('entro no módulo de fluxo bancário', async ({page}) => {
     await desafio.acessarModuloFluxoBancario();
 })
 
-When('preencho o campo com o valor de R$100', async ({page}) => {
+When('preencho o campo com o valor de {string}', async ({page}, valor) => {
     const desafio = new Desafio(page);
-    await desafio.depositarValor();
+    await desafio.depositarValor(valor);
 })
 
 When('aperto o botão adicionar saldo', async ({page}) => {
