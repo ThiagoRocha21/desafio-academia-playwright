@@ -27,8 +27,8 @@ When('eu solicito o depósito de R$100', async ({ request, ctx }) => {
 
 When('eu solicito o depósito de -R$100', async ({ request, ctx }) => {
   const contaApi = new ContaApi(request);
-  ctx.requestDepositoNegativo = await contaApi.depositar(ctx.corpo.accessToken, -100);
-  expect(ctx.requestDepositoNegativo.status()).toBe(400);
+  ctx.requestDeposito = await contaApi.depositar(ctx.corpo.accessToken, -100);
+  expect(ctx.requestDeposito.status()).toBe(400);
 });
 // 
 
